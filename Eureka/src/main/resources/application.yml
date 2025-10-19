@@ -1,0 +1,9 @@
+# Configuración mínima - todo lo demás viene del Config Server
+spring:
+  application:
+    name: eureka-server
+  config:
+    import: "configserver:"
+  cloud:
+    config:
+      uri: ${SPRING_CLOUD_CONFIG_URI:http://localhost:8888}

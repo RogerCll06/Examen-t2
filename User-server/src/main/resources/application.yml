@@ -1,0 +1,20 @@
+# Configuración mínima - todo lo demás viene del Config Server
+spring:
+  application:
+    name: user-service
+  config:
+    import: "configserver:"
+  cloud:
+    config:
+      uri: ${SPRING_CLOUD_CONFIG_URI:http://localhost:8888}
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: 86761893221-n5260d2hcs45mpp6cg656link5kjn8f6.apps.googleusercontent.com
+            client-secret: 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
+            scope:
+              - email
+              - profile
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"

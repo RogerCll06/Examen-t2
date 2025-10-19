@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test OAuth2 Google Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .google-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: #4285f4;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        .google-btn:hover {
+            background-color: #357ae8;
+        }
+        .google-btn svg {
+            margin-right: 10px;
+        }
+        .info {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            text-align: left;
+        }
+        .info h3 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        .info code {
+            background-color: #e0e0e0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-radius: 5px;
+            display: none;
+        }
+        .result.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Test OAuth2 Google</h1>
+        
+        <a href="/oauth2/authorization/google" class="google-btn">
+            <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><path d="M17.6 9.2l-.1-1.8H9v3.4h4.8C13.6 12 13 13 12 13.6v2.2h3a8.8 8.8 0 0 0 2.6-6.6z" fill="#4285F4"/><path d="M9 18c2.4 0 4.5-.8 6-2.2l-3-2.2a5.4 5.4 0 0 1-8-2.9H1V13a9 9 0 0 0 8 5z" fill="#34A853"/><path d="M4 10.7a5.4 5.4 0 0 1 0-3.4V5H1a9 9 0 0 0 0 8l3-2.3z" fill="#FBBC05"/><path d="M9 3.6c1.3 0 2.5.4 3.4 1.3L15 2.3A9 9 0 0 0 1 5l3 2.4a5.4 5.4 0 0 1 5-3.7z" fill="#EA4335"/></g></svg>
+            Iniciar sesión con Google
+        </a>
+
+        <div class="info">
+            <h3>📋 Instrucciones:</h3>
+            <ol style="padding-left: 20px; text-align: left;">
+                <li>Asegúrate de que el <code>user-service</code> esté corriendo en <code>http://localhost:8081</code></li>
+                <li>Haz clic en el botón de arriba</li>
+                <li>Serás redirigido a Google para autenticarte</li>
+                <li>Después de autenticarte, serás redirigido a <code>/auth/oauth2/success</code></li>
+                <li>Verás la respuesta con el token JWT</li>
+            </ol>
+        </div>
+
+        <div class="info" style="margin-top: 15px;">
+            <h3>🔑 Credenciales OAuth2:</h3>
+            <p style="font-size: 12px; word-break: break-all;">
+                <strong>Client ID:</strong><br>
+                <code>86761893221-n5260d2hcs45mpp6cg656link5kjn8f6</code>
+            </p>
+        </div>
+
+        <div class="info" style="margin-top: 15px;">
+            <h3>🌐 URL de Redirect:</h3>
+            <p style="font-size: 12px;">
+                <code>http://localhost:8081/login/oauth2/code/google</code>
+            </p>
+            <p style="font-size: 11px; color: #666; margin-top: 10px;">
+                Esta URL debe estar configurada en Google Cloud Console
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Verificar si hay parámetros de retorno en la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('token')) {
+            document.querySelector('.result').classList.add('show');
+        }
+    </script>
+</body>
+</html>
